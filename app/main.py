@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from fastapi import FastAPI, HTTPException
 
+from app.agents.orchestrator import AgentOrchestrator
 from app.schemas import RunRequest, RunResult
 from app.services.run_store import InMemoryRunStore
 
 app = FastAPI(title="CI/CD Multi-Agent Service", version="0.1.0")
 store = InMemoryRunStore()
+orchestrator = AgentOrchestrator()
 
 
 @app.get("/health")
@@ -29,10 +31,6 @@ def get_run(run_id: str) -> RunResult:
 
 @app.post("/runs", response_model=RunResult, status_code=201)
 def create_run(payload: RunRequest) -> RunResult:
-    summary = (
-        f"Received request for {payload.repository}@{payload.ref}."
-        " Multi-agent execution is not wired yet."
-    )
-    run = RunResult(summary=summary, traces=[])
+    run = orchestrator.run(payload)
     store.save(run)
     return run
