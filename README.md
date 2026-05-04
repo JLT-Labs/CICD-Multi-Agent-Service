@@ -62,3 +62,8 @@ Set these only if you want live LLM summarization:
 - `AZURE_RESOURCE_GROUP` is set
 
 If unset, deploy output remains deterministic and marks manual verification required.
+
+## CI/CD Workflows
+
+- `.github/workflows/ci.yml`: unit test + docker build validation
+- `.github/workflows/deploy-azure.yml`: OIDC login, infra deploy, image push, container app update
