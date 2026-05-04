@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    image: cicd-multi-agent-service:local
+    ports:
+      - "8000:8000"
+    environment:
+      AGENT_LLM_ENABLED: "false"
+      AZURE_CLI_ENABLED: "false"
